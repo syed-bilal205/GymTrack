@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Activity, Apple, CalendarDays, Check, Dumbbell, Moon, Plus, Scale, Sun, Target, Trash2 } from "lucide-react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -33,7 +34,7 @@ export default function App() {
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(data)), [data]);
   const week = useMemo(() => { const start = new Date(); start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); start.setHours(0,0,0,0); return data.sessions.filter(s => new Date(s.date + "T12:00:00") >= start); }, [data.sessions]);
   const trained = new Set(data.sessions.map(s => s.date));
-  const lastWeight = data.body.at(-1)?.weight ?? 100;
+  const lastWeight = data.body[data.body.length - 1]?.weight ?? 100;
   const todayMeals = data.meals.filter(m => m.date === today());
   const kcal = todayMeals.reduce((a,m) => a + m.calories, 0);
   const proteinTotal = todayMeals.reduce((a,m) => a + m.protein, 0);
@@ -60,4 +61,4 @@ export default function App() {
     </div><footer>GYMTRACK · BUILT FOR CONSISTENCY <span>DATA SAVED IN THIS BROWSER</span></footer></main>
   </div>;
 }
-function Stat({label,value,icon}:{label:string;value:string;icon:React.ReactNode}) { return <div className="stat"><div><small>{label}</small><strong>{value}</strong></div>{icon}</div>; }
+function Stat({label,value,icon}:{label:string;value:string;icon:ReactNode}) { return <div className="stat"><div><small>{label}</small><strong>{value}</strong></div>{icon}</div>; }
